@@ -74,9 +74,9 @@ export const Navbar = ({ menuOpen, setMenuOpen }) => {
 
           {/* Brand */}
           <a href="#home" className="flex items-center gap-2.5 group">
-            <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-tr from-cyan-400 to-indigo-500 shadow-[0_0_12px_rgba(56,189,248,0.7)] transition-transform group-hover:scale-125" />
+            
             <span className="gradient-text font-semibold tracking-wide text-base sm:text-lg section-title">
-              Junior Web Developer
+              PM
             </span>
           </a>
 
