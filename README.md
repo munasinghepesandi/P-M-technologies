@@ -29,3 +29,6 @@
 ‌tailwindcss.com. (n.d.). Tailwind CSS - Rapidly build modern websites without ever leaving your HTML. [online] Available at: https://tailwindcss.com.</p>
 
 ‌
+
+<h2>Contact form setup</h2>
+<p>Local development uses the Node API at <code>http://localhost:3001</code>. Run <code>npm run dev:server</code> alongside <code>npm run dev</code>. Production builds use Netlify Forms, so do not set <code>VITE_CONTACT_API_URL</code> to a localhost URL in Netlify environment variables. The hidden form definition in <code>index.html</code> must remain in the deployed site for Netlify to detect the form.</p>

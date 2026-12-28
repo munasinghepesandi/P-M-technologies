@@ -23,14 +23,11 @@ export const LoadingScreen = ({ onComplete }) => {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(37,99,235,0.22),transparent)]" />
 
       <div className="relative flex flex-col items-center gap-6">
-        {/* Logo badge */}
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600/20 border border-blue-500/30 text-blue-300 font-bold text-lg shadow-[0_0_30px_rgba(59,130,246,0.20)]">
-          PM
-        </div>
+        
 
         {/* Role badge */}
         <div className="rounded-full border border-blue-500/25 bg-blue-500/10 px-5 py-1.5 text-xs uppercase tracking-[0.3em] text-blue-300 font-medium">
-          Web Developer
+          Junior Web Developer
         </div>
 
         {/* Typing name */}

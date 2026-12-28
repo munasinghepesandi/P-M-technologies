@@ -15,7 +15,7 @@ export const Navbar = ({ menuOpen, setMenuOpen }) => {
           <a href="#home" className="-ml-2 flex items-center gap-3 group">
             
             <span className="gradient-text font-semibold tracking-wide text-lg">
-              Fullstack Web Developer
+              Junior Web Developer
             </span>
           </a>
 

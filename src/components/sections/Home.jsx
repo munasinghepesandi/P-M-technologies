@@ -31,7 +31,7 @@ export const Home = () => {
 
             {/* Role chips */}
             <div className="mb-6 flex flex-wrap gap-2.5">
-              {["Web Developer", "Software Engineer", "UI Designer"].map(role => (
+              {["Junior Web Developer", "React.js & Node.js", "Software Engineering"].map(role => (
                 <span key={role} className="rounded-full border border-blue-500/20 bg-blue-500/8 px-4 py-1.5 text-sm font-medium text-blue-300">
                   {role}
                 </span>
@@ -40,7 +40,7 @@ export const Home = () => {
 
             {/* Bio */}
             <p className="mb-8 max-w-xl text-base leading-8 text-slate-400">
-              I build fast, accessible, and visually polished web experiences. Focused on clean code, intuitive interfaces, and solid full-stack structure that scales.
+              Software Engineering undergraduate with internship experience developing hotel and property listing websites using React.js, Node.js, and MongoDB. Focused on responsive web applications, JWT authentication, reusable UI components, API integration, and collaborative development.
             </p>
 
             {/* CTAs */}
@@ -59,9 +59,9 @@ export const Home = () => {
             {/* Stats */}
             <div className="grid w-full max-w-md grid-cols-3 gap-3">
               {[
-                { value: "3+",  label: "Years Learning" },
-                { value: "10+", label: "Projects Built" },
-                { value: "8+",  label: "Technologies" },
+                { value: "3rd Yr", label: "BSc Undergrad" },
+                { value: "6+",     label: "Featured Projects" },
+                { value: "15+",    label: "Technologies" },
               ].map(stat => (
                 <div key={stat.label} className="glass-panel rounded-2xl p-4 text-center">
                   <div className="text-xl font-bold gradient-text">{stat.value}</div>

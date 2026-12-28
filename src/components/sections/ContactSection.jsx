@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { RevealOnScroll } from "../RevealOnScroll";
+import { SOCIAL_LINKS } from "../../config/socialLinks";
 import { sendContactForm } from "./contactService";
 
 const MailIcon = () => (
@@ -16,6 +17,11 @@ const LocationIcon = () => (
 const ClockIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">
     <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+  </svg>
+);
+const PhoneIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
   </svg>
 );
 const SendIcon = () => (
@@ -68,9 +74,10 @@ export const ContactSection = () => {
   };
 
   const infoItems = [
-    { Icon: LocationIcon, label: "Based in",       value: "Sri Lanka 🇱🇰" },
-    { Icon: ClockIcon,    label: "Response time",  value: "Within 24 hours" },
-    { Icon: MailIcon,     label: "Open to",        value: "Freelance & Full-time" },
+    { Icon: MailIcon,     label: "Email",    value: SOCIAL_LINKS.email,        href: `mailto:${SOCIAL_LINKS.email}` },
+    { Icon: PhoneIcon,    label: "Phone",    value: SOCIAL_LINKS.phoneDisplay, href: `tel:${SOCIAL_LINKS.phone}` },
+    { Icon: LocationIcon, label: "Based in", value: "Waskaduwa, Sri Lanka 🇱🇰", href: null },
+    { Icon: ClockIcon,    label: "Open to",  value: "Junior Web Developer Roles", href: null },
   ];
 
   const statusColors = {
@@ -92,18 +99,27 @@ export const ContactSection = () => {
               <span className="gradient-text">great together.</span>
             </h2>
             <p className="mt-5 max-w-md leading-8 text-slate-400 text-sm">
-              Open to freelance projects, collaborations, and full-time opportunities. Send me a message and I'll reply as soon as possible.
+              Seeking a Junior Web Developer role focused on responsive web applications and collaborative development. Send me a message and I'll reply within 24 hours.
             </p>
 
             <div className="mt-8 space-y-3">
-              {infoItems.map(({ Icon, label, value }) => (
-                <div key={label} className="flex items-center gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-4 transition hover:border-blue-500/20">
+              {infoItems.map(item => (
+                <div key={item.label} className="flex items-center gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-4 transition hover:border-blue-500/20">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 border border-blue-500/15 text-blue-400">
-                    <Icon />
+                    <item.Icon />
                   </div>
-                  <div>
-                    <div className="text-xs text-slate-500">{label}</div>
-                    <div className="text-sm font-medium text-slate-200">{value}</div>
+                  <div className="min-w-0">
+                    <div className="text-xs text-slate-500">{item.label}</div>
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        className="text-sm font-medium text-slate-200 hover:text-blue-300 transition-colors break-all"
+                      >
+                        {item.value}
+                      </a>
+                    ) : (
+                      <div className="text-sm font-medium text-slate-200">{item.value}</div>
+                    )}
                   </div>
                 </div>
               ))}

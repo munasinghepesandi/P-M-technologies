@@ -3,63 +3,82 @@ import { RevealOnScroll } from "../RevealOnScroll";
 const projects = [
   {
     id: 1,
-    category: "Portfolio",
-    title: "Pesandi | Munasinghe Portfolio",
-    description: "This personal brand portfolio — built with React, TailwindCSS v4, and a Node.js/MySQL backend — showcasing clean animations, a contact API, and a refined dark aesthetic.",
-    tech: ["React", "TailwindCSS", "Node.js", "MySQL"],
-    link: null,
+    category: "Full-Stack",
+    title: "DressMe | Fashion Storefront",
+    date: "Mar 2026",
+    description:
+      "Developed a fashion storefront with a React 19 frontend and Node.js/Express.js backend using Vite and Tailwind CSS 4. Implemented JWT authentication, bcrypt password hashing, and MongoDB/Mongoose data management.",
+    tech: ["React 19", "Node.js", "Express.js", "MongoDB", "Mongoose", "JWT", "Tailwind CSS 4"],
+    link: "https://pmtech-dressme.netlify.app/",
+    github: "https://github.com/munasinghepesandi/DressMe",
     status: "Live",
   },
   {
     id: 2,
     category: "Dashboard",
-    title: "Student Dashboard",
-    description: "An intuitive academic management dashboard for tracking schedules, modules, and resources. Designed for clarity and daily utility.",
-    tech: ["React", "TailwindCSS", "ANT Design"],
+    title: "LMS Dashboard",
+    date: "Oct 2025",
+    description:
+      "Developed a responsive administration dashboard for educational management using React.js and JavaScript. Built modular, reusable components with Ant Design and adapted layouts across screen sizes using Tailwind CSS.",
+    tech: ["React.js", "JavaScript", "Tailwind CSS", "Ant Design"],
     link: "https://pmtech-dashboard.netlify.app/",
+    github: "https://github.com/munasinghepesandi/dashboard",
     status: "Live",
   },
   {
     id: 3,
-    category: "E-Commerce",
-    title: "DressMe Clothing",
-    description: "A sleek e-commerce platform for a clothing brand. Focused on aesthetics, smooth browsing flows, and a responsive layout across all screen sizes.",
-    tech: ["React", "TailwindCSS"],
-    link: "https://pmtech-dressme.netlify.app/",
+    category: "Portfolio",
+    title: "P&M Technologies Portfolio",
+    date: "Oct 2025",
+    description:
+      "Designed and developed a personal portfolio to present development work and technical capabilities. Created responsive layouts focusing on usability and visual consistency across mobile and desktop devices.",
+    tech: ["React.js", "JavaScript", "Tailwind CSS"],
+    link: "https://pm-techprofile.netlify.app/",
+    github: "https://github.com/munasinghepesandi/P-M-technologies",
     status: "Live",
   },
   {
     id: 4,
     category: "AI Platform",
-    title: "AI Chat Platform",
-    description: "An AI-powered conversational interface designed for natural, engaging interactions — clean, responsive, and easy to use.",
-    tech: ["React", "TailwindCSS"],
+    title: "AI Chatbot",
+    date: "Apr 2026",
+    description:
+      "Developed a responsive browser-based chat interface integrated with OpenRouter language models. Implemented local chat history using browser local storage, combining frontend UI with external API integration.",
+    tech: ["HTML", "JavaScript", "Tailwind CSS", "OpenRouter"],
     link: "https://simple-aichatbot.netlify.app/",
+    github: "https://github.com/munasinghepesandi/AI-Chatbot",
     status: "Live",
   },
   {
     id: 5,
     category: "Mobile App",
-    title: "Avurudu App",
-    description: "A cross-platform mobile app celebrating Sri Lankan New Year with traditional games, built for smooth performance and a festive user experience.",
-    tech: ["React Native", "Expo"],
+    title: "Avurudu 2026",
+    date: "Mar 2026",
+    description:
+      "Developed a cross-platform mobile application using React Native, TypeScript, and Expo with bilingual Sinhala and English support. Implemented real-time countdowns for auspicious times, Expo Router navigation, and a Netlify web demo.",
+    tech: ["React Native", "TypeScript", "Expo", "Expo Router"],
     link: "https://avurudu2026.netlify.app/",
+    github: "https://github.com/munasinghepesandi/AvuruduApp",
     status: "Live",
   },
   {
     id: 6,
-    category: "Software",
-    title: "Application Development",
-    description: "Hotel and library management systems with a focus on OOP principles, clean system design, and structured database integration.",
-    tech: ["Java OOP", "System Design", "Database Logic"],
+    category: "Web App",
+    title: "E-SAY Education",
+    date: "Oct – Dec 2024",
+    description:
+      "Frontend Developer on a collaborative educational website. Developed user registration and login interfaces with client-side form validation and contributed frontend functionality using PHP, JavaScript, AJAX, and MySQL.",
+    tech: ["PHP", "JavaScript", "AJAX", "MySQL"],
     link: null,
-    status: "Ongoing",
+    github: "https://github.com/BOREiX/e-say",
+    status: "Completed",
   },
 ];
 
 const statusColor = {
-  Live:    { dot: "bg-green-400",  text: "text-green-400" },
-  Ongoing: { dot: "bg-yellow-400", text: "text-yellow-400" },
+  Live:      { dot: "bg-green-400", text: "text-green-400" },
+  Completed: { dot: "bg-blue-400",  text: "text-blue-400" },
+  Ongoing:   { dot: "bg-yellow-400", text: "text-yellow-400" },
 };
 
 export const Projects = () => {
@@ -79,7 +98,7 @@ export const Projects = () => {
               <span className="gradient-text">built &amp; shipped.</span>
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-slate-400">
-              A selection of projects showcasing my approach to interface design, front-end engineering, and practical full-stack development.
+              A selection of projects showcasing responsive UI design, React.js &amp; Node.js development, API integration, and mobile app building.
             </p>
           </div>
 
@@ -93,7 +112,7 @@ export const Projects = () => {
                   className="glass-card group relative flex flex-col rounded-2xl p-6 overflow-hidden"
                 >
                   {/* Top row */}
-                  <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center justify-between gap-2 mb-4">
                     <span className="rounded-full border border-blue-500/20 bg-blue-500/8 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-wider text-blue-300">
                       {project.category}
                     </span>
@@ -103,10 +122,11 @@ export const Projects = () => {
                     </span>
                   </div>
 
-                  {/* Title */}
-                  <h3 className="section-title text-lg font-semibold text-white mb-2 leading-snug">
+                  {/* Title & Date */}
+                  <h3 className="section-title text-lg font-semibold text-white leading-snug">
                     {project.title}
                   </h3>
+                  <p className="mt-1 mb-3 text-xs text-slate-500">{project.date}</p>
 
                   {/* Description */}
                   <p className="text-sm leading-6 text-slate-400 flex-1">
@@ -122,20 +142,35 @@ export const Projects = () => {
                     ))}
                   </div>
 
-                  {/* Link */}
-                  {project.link && (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-5 inline-flex items-center gap-1.5 text-sm text-blue-400 font-medium hover:text-blue-300 transition-colors"
-                    >
-                      View Live Demo
-                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-3.5 h-3.5">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                      </svg>
-                    </a>
-                  )}
+                  {/* Links */}
+                  <div className="mt-5 flex flex-wrap items-center gap-4">
+                    {project.link && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm text-blue-400 font-medium hover:text-blue-300 transition-colors"
+                      >
+                        Live Demo
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-3.5 h-3.5">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                        </svg>
+                      </a>
+                    )}
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm text-slate-400 font-medium hover:text-white transition-colors"
+                      >
+                        GitHub
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-3.5 h-3.5">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                        </svg>
+                      </a>
+                    )}
+                  </div>
 
                   {/* Hover radial glow */}
                   <div className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[radial-gradient(circle_at_50%_0%,rgba(59,130,246,0.07),transparent_70%)]" />
